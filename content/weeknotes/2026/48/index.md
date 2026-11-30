@@ -12,6 +12,8 @@ draft: False
 
 ## Suggested Reading Links/Posts
 - [A rainy day in Tokyo - by April Wu - The Penguin Post](https://thepenguinpost.substack.com/p/a-rainy-day-in-tokyo?publication_id=1822892&post_id=226477430&isFreemail=true&r=16odki&triedRedirect=tru&utm_source=fundor333.com)
+## New post from my blog
+- [Week Note Nº 48/2026](https://fundor333.com/weeknotes/2026/48/?utm_source=fundor333.com)
 
 ## My Links
 - [My blog](https://www.fundor333.com)
