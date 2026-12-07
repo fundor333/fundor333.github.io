@@ -4,7 +4,7 @@ MAKE_POST := uv run python3 action_script/make_post
 	develop developfuture developall broadcast build \
 	new micro now notebook notebook_editor weekly characters meet event eventi \
 	anime photo_exif automation autotag send_webmention weeknote_webmentions \
-	weeknote_webmentions_year weeknote_stats hydra deploy deploy_prod precommit changelog
+	weeknote_webmentions_year weeknote_stats hydra deploy deploy_prod precommit changelog github_actions
 
 help: ## Show this help
 	@egrep -h '\s##\s' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-20s\033[0m %s\n", $$1, $$2}'
@@ -23,6 +23,10 @@ update: clean sync_taxonomy ## Update the site requirements
 	@uv lock --upgrade
 	@uv sync
 	@uv run pre-commit autoupdate
+	@$(MAKE) github_actions
+
+github_actions: ## Update the GitHub Actions versions used in .github/workflows
+	@uv run python action_script/update_github_actions.py
 
 gomodule: ## Update Go modules
 	@hugo mod get -u ./...
