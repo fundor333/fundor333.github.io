@@ -1,6 +1,6 @@
 {{- /* Renders one group of data/uses.yaml: {{< uses "canon" >}} */ -}}
 {{- $key := .Get 0 -}}
-{{- $group := index site.Data.uses $key -}}
+{{- $group := index hugo.Data.uses $key -}}
 {{- if not $group }}{{ errorf "uses shortcode: unknown group %q in %s" $key .Position }}{{ end -}}
 {{- $page := .Page -}}
 
