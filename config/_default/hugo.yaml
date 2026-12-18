@@ -104,7 +104,6 @@ security:
       - '^go$'
       - '^node$'
       - '^npx$'
-      - '^postcss$'
       - '^tailwindcss$'
   node:
     permissions:
