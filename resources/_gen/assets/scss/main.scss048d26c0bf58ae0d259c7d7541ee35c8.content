@@ -1,27 +1,27 @@
 @theme {
-  /* --- the 6 roles --- */
-  --color-primary: #5fd88f; /* green — accent/brand, hover, focus, keyword   */
-  --color-content: #e6e6ec; /* body text, headings, strong, code text        */
-  --color-background: #14151a; /* body, navbar, footer                          */
-  --color-link: #4d9fff; /* blue   — unvisited links, strings             */
-  --color-visited: #7ea88e; /* sage   — visited links                        */
-  --color-inactive: #8b8f9a; /* meta, dates, borders, placeholders, comments  */
+  /* --- the 6 roles (cybercore: neon lavender + neon cyan on void) --- */
+  --color-primary: #c084ff; /* lavender — accent/brand, hover, focus, keyword */
+  --color-content: #ece8ff; /* body text, headings, strong, code text        */
+  --color-background: #0a0612; /* body, navbar, footer — violet-black void      */
+  --color-link: #00f0ff; /* cyan   — unvisited links, strings             */
+  --color-visited: #8fa8e8; /* periwinkle — visited links                    */
+  --color-inactive: #8e87ad; /* meta, dates, borders, placeholders, comments  */
   /* --- derived surfaces (Content over Background, opaque) --- */
-  --color-surface: #25262b; /* Content @ 8%  — code/pre/toc/blockquote/tr    */
-  --color-border: #313237; /* Content @ 14% — hr, separators, borders       */
-  --color-surface-2: #2d2e33; /* Content @ 12% — surface hover                 */
-  /* --- syntax tints (stay within green/blue) --- */
-  --color-code-fn: #a8c9ff; /* functions/classes — light tint of Links       */
-  --color-code-num: #8fe0af; /* numbers/constants — light tint of Primary     */
-  --color-code-err: #ff6f6f; /* errors/removed diff — the only extra, pre only*/
+  --color-surface: #1c1825; /* Content @ 8%  — code/pre/toc/blockquote/tr    */
+  --color-border: #2a2633; /* Content @ 14% — hr, separators, borders       */
+  --color-surface-2: #25212e; /* Content @ 12% — surface hover                 */
+  /* --- syntax tints (stay within lavender/cyan) --- */
+  --color-code-fn: #9ff8ff; /* functions/classes — light tint of Link        */
+  --color-code-num: #e0c8ff; /* numbers/constants — light tint of Primary     */
+  --color-code-err: #ff4d6d; /* errors/removed diff — the only extra, pre only*/
   /* --- type --- */
-  --font-display: "Audiowide", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Audiowide", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Chakra Petch", "Rajdhani", ui-sans-serif, system-ui, sans-serif;
   --font-signature: "Sig Font", "Ocean Trace", "Segoe Script", ui-rounded, cursive;
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --font-mono: "Share Tech Mono", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
   /* --- misc --- */
   --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --radius-panel: 0.75rem;
+  --radius-panel: 0;
 }
 :root {
   --c-primary: var(--color-primary);
@@ -32,13 +32,21 @@
   --c-inactive: var(--color-inactive);
   --c-surface: var(--color-surface);
   --c-border: var(--color-border);
+  /* cybercore FX */
+  --notch: 12px; /* size of the clipped corner on panels/buttons */
+  --clip-notch: polygon(0 0, calc(100% - var(--notch)) 0, 100% var(--notch), 100% 100%, var(--notch) 100%, 0 calc(100% - var(--notch)));
+  --notch-sm: calc(var(--notch) / 2);
+  --clip-notch-sm: polygon(0 0, calc(100% - var(--notch-sm)) 0, 100% var(--notch-sm), 100% 100%, var(--notch-sm) 100%, 0 calc(100% - var(--notch-sm)));
+  --glow-primary: 0 0 6px color-mix(in srgb, var(--color-primary) 70%, transparent), 0 0 18px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --glow-link: 0 0 6px color-mix(in srgb, var(--color-link) 70%, transparent), 0 0 18px color-mix(in srgb, var(--color-link) 35%, transparent);
+  --neon-line: linear-gradient(90deg, var(--color-primary), var(--color-visited) 50%, var(--color-link));
   color-scheme: dark;
 }
 
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: var(--color-inactive) var(--color-background);
+    scrollbar-color: var(--color-primary) var(--color-background);
     overflow-x: hidden;
   }
   body {
@@ -57,27 +65,34 @@
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
     color: var(--color-content);
-    line-height: 1.2;
+    line-height: 1.25;
     margin: 1.6em 0 0.5em;
-    letter-spacing: -0.01em;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   /* Each level gets its own voice, not just a smaller size:
-     h1/h2 in the display face, h3 drops to the body face in bold Primary,
-     h4 becomes a mono uppercase label — like a section tag in a config file. */
+     h1/h2 in the (wide, uppercase) display face with a chromatic-aberration
+     shadow, h3 drops to the body face in bold neon Primary, h4 becomes a
+     mono uppercase label — like a section tag in a config file. */
   h1 {
-    font-size: 2.25rem;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    text-shadow: -2px 0 color-mix(in srgb, var(--color-primary) 75%, transparent), 2px 0 color-mix(in srgb, var(--color-link) 75%, transparent);
   }
   h2 {
-    font-size: 1.55rem;
+    font-size: 1.35rem;
+    font-weight: 700;
   }
   h3 {
     font-family: var(--font-sans);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 700;
-    letter-spacing: 0;
+    letter-spacing: 0.02em;
+    text-transform: none;
     color: var(--color-primary);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-primary) 45%, transparent);
   }
   h4 {
     font-family: var(--font-mono);
@@ -101,11 +116,12 @@
   a:hover, a:focus, a:active {
     color: var(--color-primary);
     text-decoration-color: var(--color-primary);
+    text-shadow: var(--glow-primary);
   }
   a:focus-visible {
     outline: 2px solid color-mix(in srgb, var(--color-primary) 55%, transparent);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 0;
   }
   strong, b {
     color: var(--color-content);
@@ -113,25 +129,27 @@
   }
   hr {
     border: 0;
-    border-top: 1px solid var(--color-border);
-    margin: 2rem 0;
+    height: 1px;
+    margin: 2.5rem 0;
+    background: var(--neon-line);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-primary) 45%, transparent);
   }
   blockquote {
     margin: 1.4rem 0;
     padding: 0.75rem 1.25rem;
-    border-left: 4px solid var(--color-primary);
-    background: var(--color-surface);
-    color: var(--color-inactive);
-    border-radius: 0 8px 8px 0;
+    border-left: 3px solid var(--color-primary);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 12%, transparent), transparent 60%), var(--color-surface);
+    color: color-mix(in srgb, var(--color-content) 75%, var(--color-inactive));
+    clip-path: var(--clip-notch);
   }
   :not(pre) > code {
     font-family: var(--font-mono);
     font-size: 0.85em;
     padding: 1px 6px;
-    color: var(--color-content);
-    background: var(--color-surface);
-    border: 1px solid color-mix(in srgb, var(--color-content) 10%, transparent);
-    border-radius: 4px;
+    color: var(--color-link);
+    background: color-mix(in srgb, var(--color-link) 8%, var(--color-background));
+    border: 1px solid color-mix(in srgb, var(--color-link) 25%, transparent);
+    border-radius: 0;
   }
   pre {
     font-family: var(--font-mono);
@@ -141,8 +159,10 @@
     margin: 1.4rem 0;
     overflow-x: auto;
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-panel);
+    border: 1px solid color-mix(in srgb, var(--color-link) 30%, transparent);
+    border-left: 3px solid var(--color-link);
+    border-radius: 0;
+    clip-path: var(--clip-notch);
   }
   pre code {
     background: none;
@@ -162,7 +182,13 @@
     text-align: left;
   }
   thead th {
-    color: var(--color-content);
+    color: var(--color-primary);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.9em;
+    background: color-mix(in srgb, var(--color-primary) 8%, var(--color-background));
+    border-bottom: 1px solid var(--color-primary);
   }
   tbody tr:nth-child(even) {
     background: var(--color-surface);
@@ -189,7 +215,9 @@
     color: color-mix(in srgb, var(--color-inactive) 80%, transparent);
   }
   ::selection {
-    background: color-mix(in srgb, var(--color-primary) 35%, transparent);
+    background: var(--color-primary);
+    color: var(--color-background);
+    text-shadow: none;
   }
 }
 @layer components {
@@ -203,9 +231,15 @@
   }
   /* Navbar */
   .navbar {
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 10000;
-    border-bottom: 1px solid var(--color-border);
+    background: color-mix(in srgb, var(--color-background) 82%, transparent);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    border-image: var(--neon-line) 1;
+    box-shadow: 0 1px 14px color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
   .navbar nav {
     max-width: 46rem;
@@ -214,14 +248,20 @@
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    font-family: var(--font-display);
-    font-size: 13px;
-    letter-spacing: 0.03em;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
   .navbar .brand {
-    color: var(--color-content);
+    color: var(--color-link);
     text-decoration: none;
     display: inline-flex;
+    filter: drop-shadow(0 0 4px color-mix(in srgb, var(--color-link) 70%, transparent));
+  }
+  .navbar .brand:hover {
+    color: var(--color-primary);
+    filter: drop-shadow(0 0 6px var(--color-primary));
   }
   .navbar .menu-trigger, .navbar label[for=menu-trigger] {
     display: none;
@@ -242,25 +282,48 @@
     margin: 0.25rem 0 0;
     padding-left: 0.75rem;
   }
+  /* Menu items read as terminal targets: the active one is [bracketed]. */
   .menu-link {
     color: var(--color-content);
     text-decoration: none;
     opacity: 0.75;
   }
+  .menu-link::before, .menu-link::after {
+    color: var(--color-primary);
+    opacity: 0;
+    transition: opacity 120ms var(--ease-standard);
+  }
+  .menu-link::before {
+    content: "[";
+    margin-right: 0.15em;
+  }
+  .menu-link::after {
+    content: "]";
+    margin-left: 0.15em;
+  }
   .menu-link:hover {
     opacity: 1;
     color: var(--color-primary);
+    text-shadow: var(--glow-primary);
+  }
+  .menu-link:hover::before, .menu-link:hover::after {
+    opacity: 0.6;
   }
   .menu-link.active {
     color: var(--color-primary);
     opacity: 1;
+    text-shadow: var(--glow-primary);
+  }
+  .menu-link.active::before, .menu-link.active::after {
+    opacity: 1;
   }
   .lang-list {
     background: var(--color-surface);
-    color: var(--color-content);
-    border: 1px solid var(--color-border);
-    border-radius: 4px;
+    color: var(--color-link);
+    border: 1px solid color-mix(in srgb, var(--color-link) 40%, transparent);
+    border-radius: 0;
     padding: 2px 4px;
+    font-family: var(--font-mono);
   }
   @media (max-width: 639px) {
     .navbar nav {
@@ -295,20 +358,30 @@
   /* Meta / lists */
   .post-meta, .post-item-meta, .footer_copyright, time.meta {
     color: var(--color-inactive);
-    font-size: 0.9rem;
+    font-size: 0.85rem;
+    font-family: var(--font-mono);
+    letter-spacing: 0.02em;
   }
   .post-list {
     margin-top: 0.5rem;
   }
   .post-item {
-    padding: 0.85rem 0;
+    position: relative;
+    padding: 0.85rem 0.75rem;
+    margin-inline: -0.75rem;
     display: flex;
     align-items: baseline;
     justify-content: space-between;
     gap: 1rem;
+    border-left: 2px solid transparent;
+    transition: background-color 120ms var(--ease-standard), border-color 120ms var(--ease-standard);
   }
   .post-item + .post-item {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px dashed var(--color-border);
+  }
+  .post-item:hover {
+    background: linear-gradient(90deg, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 70%);
+    border-left-color: var(--color-primary);
   }
   .post-item-title {
     margin: 0;
@@ -320,7 +393,10 @@
     letter-spacing: normal;
   }
   .post-item-title a {
-    font-family: var(--font-display);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
     text-decoration: none;
   }
   .post-item-icon {
@@ -329,15 +405,32 @@
     display: inline-block;
     width: 1.15em;
     text-align: center;
+    text-shadow: var(--glow-primary);
   }
   h1 .post-item-icon {
     width: auto;
     margin-right: 0.5rem;
   }
+  /* Section headings in lists are shell prompts with a blinking cursor. */
   .post-year, .post-list-heading {
-    color: var(--color-inactive);
-    font-size: 1.1rem;
+    color: var(--color-link);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
     margin-top: 2rem;
+    text-shadow: var(--glow-link);
+  }
+  .post-year::before, .post-list-heading::before {
+    content: "> ";
+    color: var(--color-primary);
+    text-shadow: var(--glow-primary);
+  }
+  .post-year::after, .post-list-heading::after {
+    content: "_";
+    margin-left: 0.15em;
+    color: var(--color-primary);
+    animation: cc-blink 1.1s steps(1) infinite;
   }
   .header-title, .center {
     text-align: center;
@@ -345,14 +438,18 @@
   /* TOC */
   .toc {
     background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-panel);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+    border-radius: 0;
     padding: 0.5rem 1rem;
     margin: 1.5rem 0;
+    clip-path: var(--clip-notch);
   }
   .toc summary {
     cursor: pointer;
-    font-family: var(--font-display);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-primary);
   }
   .toc a {
     text-underline-offset: 2px;
@@ -366,12 +463,24 @@
     font-size: 0.9rem;
   }
   .tag {
-    color: var(--color-inactive);
+    color: var(--color-link);
     text-decoration: none;
     white-space: nowrap;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    padding: 0.05rem 0.45rem;
+    border: 1px solid color-mix(in srgb, var(--color-link) 35%, transparent);
+    background: color-mix(in srgb, var(--color-link) 6%, transparent);
+    clip-path: var(--clip-notch-sm);
+  }
+  .tag:visited {
+    color: var(--color-link);
   }
   .tag:hover {
-    color: var(--color-primary);
+    color: var(--color-background);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    text-shadow: none;
   }
   /* Author / bio */
   .author {
@@ -380,10 +489,14 @@
     gap: 1rem;
   }
   .author-avatar {
-    border-radius: 999px;
+    border-radius: 0;
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    filter: saturate(1.2) contrast(1.05);
   }
   .author-name {
     font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
     margin: 0;
   }
   .author-bio {
@@ -401,16 +514,22 @@
     display: inline-block;
     background: var(--color-primary);
     color: var(--color-background);
-    font-family: var(--font-display);
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    padding: 0.55rem 1rem;
-    border-radius: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.55rem 1.1rem;
+    border-radius: 0;
     text-decoration: none;
+    clip-path: var(--clip-notch-sm);
+  }
+  .btn:visited {
+    color: var(--color-background);
   }
   .btn:hover {
     color: var(--color-background);
-    background: color-mix(in srgb, var(--color-primary) 88%, white);
+    background: var(--color-link);
+    text-shadow: none;
   }
   .share-buttons {
     display: flex;
@@ -424,9 +543,10 @@
   /* Footer */
   .footer {
     margin-top: 4rem;
-    border-top: 1px solid var(--color-border);
-    padding: 2rem 0;
+    padding: 2rem 1.25rem;
     text-align: center;
+    border-top: 1px solid transparent;
+    border-image: var(--neon-line) 1;
   }
   /* In the footer the h-card is an inline sentence (name, pronouns, nickname,
      location, status), not the avatar+text flex layout .author gives it. */
@@ -455,7 +575,8 @@
     color: var(--color-inactive);
   }
   .social-icon:hover {
-    color: var(--color-primary);
+    color: var(--color-link);
+    filter: drop-shadow(0 0 5px var(--color-link));
   }
   .social-icon-glyph {
     display: inline-block;
@@ -496,8 +617,10 @@
     height: 2.75rem;
     color: var(--color-content);
     background: color-mix(in srgb, var(--color-content) 10%, var(--color-background));
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
+    border: 1px solid var(--color-primary);
+    border-radius: 0;
+    clip-path: var(--clip-notch-sm);
+    color: var(--color-primary);
     opacity: 0;
     pointer-events: none;
     transition: opacity 150ms var(--ease-standard);
@@ -515,14 +638,16 @@
     font-family: var(--font-signature);
     font-style: italic;
     font-size: 2rem;
-    opacity: 0.8;
+    opacity: 0.9;
     text-align: center;
     margin-top: 2.5rem;
+    color: var(--color-visited);
+    text-shadow: 0 0 12px color-mix(in srgb, var(--color-visited) 55%, transparent);
   }
   /* Article sections */
   .comments, .see-also, .backlinks, .syndication {
     margin-top: 2rem;
-    border-top: 1px solid var(--color-border);
+    border-top: 1px dashed color-mix(in srgb, var(--color-primary) 40%, transparent);
     padding-top: 1.5rem;
   }
   .syndication strong {
@@ -532,11 +657,12 @@
     margin: 0 0.2em;
   }
   .toot, figure.toot {
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-panel);
+    border: 1px solid color-mix(in srgb, var(--color-visited) 40%, transparent);
+    border-radius: 0;
     padding: 1rem;
     margin: 1rem 0;
     background: var(--color-surface);
+    clip-path: var(--clip-notch);
   }
   .comment {
     border-top: 1px solid var(--color-border);
@@ -554,11 +680,18 @@
   }
   #search input {
     flex: 1;
-    border: 1px solid var(--color-border);
+    border: 1px solid color-mix(in srgb, var(--color-link) 40%, transparent);
     background: var(--color-surface);
-    color: var(--color-content);
-    border-radius: 6px;
+    color: var(--color-link);
+    caret-color: var(--color-primary);
+    font-family: var(--font-mono);
+    border-radius: 0;
     padding: 0.5rem 0.75rem;
+  }
+  #search input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: var(--glow-primary);
   }
   .search-results-title {
     font-size: 1.1rem;
@@ -769,19 +902,27 @@
   scroll-margin-top: 5rem;
 }
 .e-content {
+  /* h2 opens a section like a terminal command. */
+}
+.e-content h2::before {
+  content: "> ";
+  color: var(--color-primary);
+  text-shadow: var(--glow-primary);
+}
+.e-content {
   /* In prose, h2 opens a section: a hairline underneath with a short
      Primary segment, so it reads as a divider as well as a title. */
 }
 .e-content h2 {
   margin-top: 2.4rem;
   padding-bottom: 0.4rem;
-  background: linear-gradient(var(--color-primary), var(--color-primary)) left bottom/2.5rem 2px no-repeat, linear-gradient(var(--color-border), var(--color-border)) left bottom/100% 1px no-repeat;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-link)) left bottom/4rem 2px no-repeat, linear-gradient(var(--color-border), var(--color-border)) left bottom/100% 1px no-repeat;
 }
 .e-content h4::before {
   content: "// ";
   color: var(--color-primary);
 }
-.e-content h2 a, .e-content h3 a, .e-content h4 a {
+.e-content h1 a, .e-content h2 a, .e-content h3 a, .e-content h4 a {
   text-decoration: none;
   color: inherit;
 }
@@ -809,7 +950,7 @@
 .chroma {
   background: var(--color-surface);
   color: var(--color-content);
-  border-radius: var(--radius-panel);
+  border-radius: 0;
 }
 .chroma .ln, .chroma .lnt {
   color: color-mix(in srgb, var(--color-inactive) 70%, transparent);
@@ -823,6 +964,7 @@
 }
 .chroma .k, .chroma .kd, .chroma .kn, .chroma .kp, .chroma .kr, .chroma .kt, .chroma .o, .chroma .ow {
   color: var(--color-primary);
+  text-shadow: 0 0 6px color-mix(in srgb, var(--color-primary) 40%, transparent);
 }
 .chroma .s, .chroma .sa, .chroma .sb, .chroma .sc, .chroma .dl, .chroma .sd, .chroma .s2,
 .chroma .se, .chroma .sh, .chroma .si, .chroma .sx, .chroma .sr, .chroma .s1, .chroma .ss {
@@ -857,11 +999,13 @@
   background: color-mix(in srgb, var(--color-primary) 16%, transparent);
 }
 
+/* Max z-index: above the sticky navbar and the cybercore scanline/vignette
+   overlays (z-index 2147483000), so the flag is never dimmed or covered. */
 .pridecodes-code-corner {
   position: fixed;
   top: 0;
   right: 0;
-  z-index: 9999;
+  z-index: 2147483647;
   line-height: 0;
 }
 
@@ -1104,6 +1248,118 @@ section#comments .comment .ellipsis::after {
   content: "…";
 }
 
+body {
+  background-color: var(--color-background);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 70%), radial-gradient(ellipse 70% 40% at 50% 110%, color-mix(in srgb, var(--color-link) 12%, transparent), transparent 70%), linear-gradient(color-mix(in srgb, var(--color-link) 6%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--color-link) 6%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+/* CRT scanlines + vignette, above everything, never interactive. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+}
+
+body::before {
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, color-mix(in srgb, black 22%, transparent) 2px, color-mix(in srgb, black 22%, transparent) 3px);
+  mix-blend-mode: multiply;
+  animation: cc-flicker 6s steps(1) infinite;
+}
+
+body::after {
+  background: radial-gradient(ellipse at center, transparent 60%, color-mix(in srgb, black 55%, transparent) 100%);
+}
+
+/* Page titles glitch once on load and again on hover. */
+#content h1 {
+  animation: cc-glitch 900ms steps(1) 1 both;
+}
+#content h1:hover {
+  animation: cc-glitch 600ms steps(1) 1;
+}
+
+/* Images in posts get a thin neon frame. */
+.e-content img:not(.emoji):not([width="88"]) {
+  border: 1px solid color-mix(in srgb, var(--color-link) 35%, transparent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--color-link) 18%, transparent);
+}
+
+@keyframes cc-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+@keyframes cc-flicker {
+  0%, 96%, 100% {
+    opacity: 1;
+  }
+  97% {
+    opacity: 0.6;
+  }
+  98% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0.8;
+  }
+}
+@keyframes cc-glitch {
+  0% {
+    text-shadow: -2px 0 var(--color-primary), 2px 0 var(--color-link);
+    transform: none;
+  }
+  10% {
+    text-shadow: -5px 0 var(--color-primary), 5px 0 var(--color-link);
+    transform: translateX(2px) skewX(-6deg);
+    clip-path: inset(10% 0 55% 0);
+  }
+  20% {
+    text-shadow: 4px 0 var(--color-primary), -4px 0 var(--color-link);
+    transform: translateX(-3px);
+    clip-path: inset(60% 0 8% 0);
+  }
+  30% {
+    text-shadow: -3px 0 var(--color-primary), 3px 0 var(--color-link);
+    transform: none;
+    clip-path: inset(30% 0 35% 0);
+  }
+  40% {
+    text-shadow: 6px 0 var(--color-primary), -6px 0 var(--color-link);
+    transform: translateX(1px) skewX(4deg);
+    clip-path: none;
+  }
+  55% {
+    text-shadow: -2px 0 var(--color-primary), 2px 0 var(--color-link);
+    transform: none;
+  }
+  100% {
+    text-shadow: -2px 0 color-mix(in srgb, var(--color-primary) 75%, transparent), 2px 0 color-mix(in srgb, var(--color-link) 75%, transparent);
+    transform: none;
+    clip-path: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  body::before, #content h1,
+  .post-year::after, .post-list-heading::after {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active), print {
+  body {
+    background-image: none;
+  }
+  body::before, body::after {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.001ms !important;
