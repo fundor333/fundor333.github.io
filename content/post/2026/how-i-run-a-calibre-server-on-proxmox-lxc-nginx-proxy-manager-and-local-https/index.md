@@ -1,10 +1,10 @@
 ---
-title: "How I Run a Calibre Server on Proxmox Lxc Nginx Proxy Manager and Local Https"
-date: 2026-10-05T15:43:55+02:00
+title: How I Run a Calibre Server on Proxmox Lxc Nginx Proxy Manager and Local Https
+date: 2026-10-05 15:43:55+02:00
 draft: true
 feature_link: https://matteoscarpa.it/
 feature_text: by Fundor333/Matteo Scarpa/Me
-description:
+description: null
 isStarred: false
 tags:
 - activitypub
@@ -122,6 +122,17 @@ categories:
 series:
 - Hacking and custumize stuffs
 - My Home Automation Lab
+keywords:
+- Linux
+- script
+- bash
+- proxmox
+- autocaliweb
+- installazione
+- container
+- id
+- ip
+- github
 ---
 Installa Autocaliweb
 bash

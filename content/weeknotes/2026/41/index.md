@@ -1,12 +1,24 @@
 ---
-title: "Week Note Nº 41/2026"
-date: "2026-10-11T09:00:00+01:00"
-lastmod: "2026-10-11T09:00:00+01:00"
-tags: ["weeknote"]
-type : "weeknote"
-summary: "Personal notes for week 41 of 2026"
-description: "Personal notes for week 41 of 2026"
-draft: False
+title: Week Note Nº 41/2026
+date: '2026-10-11T09:00:00+01:00'
+lastmod: '2026-10-11T09:00:00+01:00'
+tags:
+- weeknote
+type: weeknote
+summary: Personal notes for week 41 of 2026
+description: Personal notes for week 41 of 2026
+draft: false
+keywords:
+- Suggested Reading
+- GitHub
+- Django
+- Test Suite
+- uv
+- Claude Code
+- Claude Pro
+- Anime
+- Manga
+- Programming
 ---
 
 

@@ -1,12 +1,24 @@
 ---
-title: "Week Note Nº 42/2026"
-date: "2026-10-18T09:00:00+01:00"
-lastmod: "2026-10-18T09:00:00+01:00"
-tags: ["weeknote"]
-type : "weeknote"
-summary: "Personal notes for week 42 of 2026"
-description: "Personal notes for week 42 of 2026"
-draft: False
+title: Week Note Nº 42/2026
+date: '2026-10-18T09:00:00+01:00'
+lastmod: '2026-10-18T09:00:00+01:00'
+tags:
+- weeknote
+type: weeknote
+summary: Personal notes for week 42 of 2026
+description: Personal notes for week 42 of 2026
+draft: false
+keywords:
+- Anime
+- manga
+- reading
+- suggested
+- links
+- posts
+- blog
+- newsletter
+- portfolio
+- support
 ---
 
 

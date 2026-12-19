@@ -1,12 +1,24 @@
 ---
-title: "Week Note Nº 50/2026"
-date: "2026-12-13T09:00:00+01:00"
-lastmod: "2026-12-13T09:00:00+01:00"
-tags: ["weeknote"]
-type : "weeknote"
-summary: "Personal notes for week 50 of 2026"
-description: "Personal notes for week 50 of 2026"
-draft: False
+title: Week Note Nº 50/2026
+date: '2026-12-13T09:00:00+01:00'
+lastmod: '2026-12-13T09:00:00+01:00'
+tags:
+- weeknote
+type: weeknote
+summary: Personal notes for week 50 of 2026
+description: Personal notes for week 50 of 2026
+draft: false
+keywords:
+- Anime
+- manga
+- reading
+- suggested
+- links
+- posts
+- Riccardo Carretta
+- stay tuned
+- blog
+- anime stats
 ---
 
 
