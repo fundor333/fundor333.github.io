@@ -15,6 +15,7 @@ class FeedConfig:
     reddit: str | None
     reddit_domain: str | None = None
     indieweb: list = field(default_factory=list)
+    aggregators: list = field(default_factory=list)
 
 
 @dataclass

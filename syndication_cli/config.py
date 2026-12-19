@@ -38,6 +38,11 @@ def load_config(config_path: str = "config/syndication.yaml") -> SyndicationConf
     for item in feeds_data.get("indieweb", []):
         indieweb_list.append({"url": item.get("url", ""), "site": item.get("site", "")})
 
+    aggregator_list = []
+    for item in feeds_data.get("aggregators", []) or []:
+        for url in item.get("feeds", []) or []:
+            aggregator_list.append({"url": url, "site": item.get("site", "")})
+
     reddit_data = feeds_data.get("reddit")
     if isinstance(reddit_data, dict):
         reddit_username = reddit_data.get("user")
@@ -53,6 +58,7 @@ def load_config(config_path: str = "config/syndication.yaml") -> SyndicationConf
         reddit=reddit_username,
         reddit_domain=reddit_domain,
         indieweb=indieweb_list,
+        aggregators=aggregator_list,
     )
 
     return SyndicationConfig(

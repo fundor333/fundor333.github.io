@@ -15,6 +15,11 @@ feeds:
   indieweb:
     - url: "https://granary.io/url?input=html&output=atom&url=https://news.indieweb.org/en"
       site: "https://news.indieweb.org/en"
+  aggregators:
+    - site: "https://macchinazero.com"
+      feeds:
+        - "https://macchinazero.com/rss"
+        - "https://macchinazero.com/top/rss"
 
 external:
   hacker_news:

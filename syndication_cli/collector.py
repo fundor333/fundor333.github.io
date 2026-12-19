@@ -146,6 +146,32 @@ class IndieWebFinder:
                     output[hashed] = [site_label]
 
 
+class AggregatorFinder:
+    """Link aggregators (HN-like): entry link is the submitted URL, comments is the discussion."""
+
+    def run(self, feed_url: str, domain: str, output: dict, data: dict) -> None:
+        logger.debug(f"Fetching aggregator feed: {feed_url}")
+        feed = feedparser.parse(feed_url)
+
+        if feed.get("status") != 200:
+            logger.error(f"Failed to fetch {feed_url}: status {feed.get('status')}")
+            return
+
+        for entry in feed.entries:
+            url = (entry.get("link") or "").strip()
+            discussion = (entry.get("comments") or entry.get("id") or "").strip()
+            if not url or not discussion or domain not in url:
+                continue
+
+            hashed = clean_slug(url)
+            data[hashed] = url
+
+            if output.get(hashed):
+                output[hashed].append(discussion)
+            else:
+                output[hashed] = [discussion]
+
+
 class Collector:
     def __init__(self, config: SyndicationConfig):
         self.config = config
@@ -166,6 +192,11 @@ class Collector:
         for item in feeds.indieweb:
             if item.get("url") and item.get("site"):
                 indieweb_finder.run(item["url"], item["site"], domain, self.output, self.data)
+
+        aggregator_finder = AggregatorFinder()
+        for item in feeds.aggregators:
+            if item.get("url"):
+                aggregator_finder.run(item["url"], domain, self.output, self.data)
 
     def _collect_hacker_news(self) -> None:
         hn_config = self.config.external.hacker_news
